@@ -642,6 +642,7 @@ async function createWasm() {
   
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   var syscallGetVarargI = () => {
       // the `+` prepended here is necessary to convince the JSCompiler that varargs is indeed a number.
@@ -653,6 +654,8 @@ async function createWasm() {
   
   
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+>>>>>>> 0e6fd8f (Update with fixes)
   var PATH = {
   isAbs:(path) => path.charAt(0) === '/',
   splitPath:(filename) => {
@@ -1455,6 +1458,9 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   
   
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 0e6fd8f (Update with fixes)
   
   
   var IDBFS = {
@@ -1827,8 +1833,11 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
       },
   };
   
+<<<<<<< HEAD
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+>>>>>>> 0e6fd8f (Update with fixes)
   var asyncLoad = async (url) => {
       var arrayBuffer = await readAsync(url);
       return new Uint8Array(arrayBuffer);
@@ -3171,9 +3180,13 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
         FS.filesystems = {
           'MEMFS': MEMFS,
 <<<<<<< HEAD
+<<<<<<< HEAD
           'IDBFS': IDBFS,
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+          'IDBFS': IDBFS,
+>>>>>>> 0e6fd8f (Update with fixes)
         };
       },
   init(input, output, error) {
@@ -3595,6 +3608,9 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
       },
   };
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 0e6fd8f (Update with fixes)
   function ___syscall_chdir(path) {
   try {
   
@@ -3616,8 +3632,11 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   var syscallGetVarargP = syscallGetVarargI;
   
   
+<<<<<<< HEAD
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+>>>>>>> 0e6fd8f (Update with fixes)
   function ___syscall_fcntl64(fd, cmd, varargs) {
   SYSCALLS.varargs = varargs;
   try {
@@ -4334,9 +4353,13 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
     };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+
+>>>>>>> 0e6fd8f (Update with fixes)
   var runAndAbortIfError = (func) => {
       try {
         return func();
@@ -5106,6 +5129,18 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   var requestFullscreen = Browser.requestFullscreen;
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
 
+  var FS_createPath = (...args) => FS.createPath(...args);
+
+
+
+  var FS_unlink = (...args) => FS.unlink(...args);
+
+  var FS_createLazyFile = (...args) => FS.createLazyFile(...args);
+
+  var FS_createDevice = (...args) => FS.createDevice(...args);
+
+
+
   FS.createPreloadedFile = FS_createPreloadedFile;
   FS.preloadFile = FS_preloadFile;
   FS.staticInit();;
@@ -5138,6 +5173,7 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
 
 // Begin runtime exports
 <<<<<<< HEAD
+<<<<<<< HEAD
   Module['addRunDependency'] = addRunDependency;
   Module['removeRunDependency'] = removeRunDependency;
   Module['FS_preloadFile'] = FS_preloadFile;
@@ -5149,6 +5185,17 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
 =======
   Module['requestFullscreen'] = requestFullscreen;
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+  Module['addRunDependency'] = addRunDependency;
+  Module['removeRunDependency'] = removeRunDependency;
+  Module['requestFullscreen'] = requestFullscreen;
+  Module['FS_preloadFile'] = FS_preloadFile;
+  Module['FS_unlink'] = FS_unlink;
+  Module['FS_createPath'] = FS_createPath;
+  Module['FS_createDevice'] = FS_createDevice;
+  Module['FS_createDataFile'] = FS_createDataFile;
+  Module['FS_createLazyFile'] = FS_createLazyFile;
+>>>>>>> 0e6fd8f (Update with fixes)
   // End runtime exports
   // Begin JS library exports
   // End JS library exports
@@ -5156,6 +5203,7 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
 // end include: postlibrary.js
 
 var ASM_CONSTS = {
+<<<<<<< HEAD
 <<<<<<< HEAD
   873648: ($0) => { FS.syncfs($0, function(err) { if (err) { console.warn("Error syncing files:", err); } else { console.log("FS synced IndexedDB"); } }); },  
  873787: () => { uiModeInMenu() },  
@@ -5179,6 +5227,14 @@ var _free,
  873750: () => { return /^((?!chrome|android).)*safari/i.test(navigator.userAgent)?1:0; },  
  873821: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
  873877: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { if(!window.plotChars){ setTimeout(function(){ window.parent.postMessage(Object.values(window.plotChars), '*'); window.plotChars = null; },0); window.plotChars = {}; } window.plotChars[($1<<8)+$2] = ([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
+=======
+  873360: ($0) => { var nxt = window.keyOrMouseEvents.shift(); if(nxt){ _javascript_receiveNextKeyOrMouseEvent.apply(null, nxt); } else { _javascript_receiveNextKeyOrMouseEvent($0, 0, 0, 0, 0); } },  
+ 873540: () => { FS.mkdir('/brogue'); },  
+ 873561: () => { FS.mount(IDBFS, { autoPersist: true }, '/brogue'); FS.syncfs(true, function (err) { if (err) { console.error("Failed to load persistent data: ", err); } else { console.log("Persistent data loaded sucessfully!"); } }) },  
+ 873778: () => { const origin = window.location.origin; window.keyOrMouseEvents = []; window.addEventListener('message', function(e){ if (origin !== e.origin) return; window.keyOrMouseEvents.push(e.data); }, false); },  
+ 873977: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
+ 874033: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { if(!window.plotChars){ setTimeout(function(){ window.parent.postMessage(Object.values(window.plotChars), '*'); window.plotChars = null; },0); window.plotChars = {}; } window.plotChars[($1<<8)+$2] = ([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
+>>>>>>> 0e6fd8f (Update with fixes)
 };
 
 // Imports from the Wasm binary.
@@ -5244,10 +5300,15 @@ function assignWasmExports(wasmExports) {
 var wasmImports = {
   /** @export */
 <<<<<<< HEAD
+<<<<<<< HEAD
   __syscall_chdir: ___syscall_chdir,
   /** @export */
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+  __syscall_chdir: ___syscall_chdir,
+  /** @export */
+>>>>>>> 0e6fd8f (Update with fixes)
   __syscall_fcntl64: ___syscall_fcntl64,
   /** @export */
   __syscall_fstat64: ___syscall_fstat64,
