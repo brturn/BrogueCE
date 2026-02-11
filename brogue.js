@@ -5206,6 +5206,7 @@ var ASM_CONSTS = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   873648: ($0) => { FS.syncfs($0, function(err) { if (err) { console.warn("Error syncing files:", err); } else { console.log("FS synced IndexedDB"); } }); },  
  873787: () => { uiModeInMenu() },  
  873802: () => { uiModeShowEscape() },  
@@ -5244,11 +5245,19 @@ var _free,
  874009: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
  874065: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { if(!window.plotChars){ setTimeout(function(){ window.parent.postMessage(Object.values(window.plotChars), '*'); window.plotChars = null; },0); window.plotChars = {}; } window.plotChars[($1<<8)+$2] = ([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
 >>>>>>> 0015cf7 (Updated.)
+=======
+  873232: ($0) => { var nxt = window.keyOrMouseEvents.shift(); if(nxt){ _javascript_receiveNextKeyOrMouseEvent.apply(null, nxt); } else { _javascript_receiveNextKeyOrMouseEvent($0, 0, 0, 0, 0); } },  
+ 873412: () => { FS.mkdir('/brogue'); },  
+ 873433: () => { FS.mount(IDBFS, { autoPersist: true }, '/brogue'); FS.syncfs(true, function (err) { if (err) { console.error("Failed to load persistent data: ", err); } else { console.log("Persistent data loaded sucessfully!"); } }); },  
+ 873651: () => { const origin = window.location.origin; window.keyOrMouseEvents = []; window.addEventListener('message', function(e){ if (origin !== e.origin) return; window.keyOrMouseEvents.push(e.data); }, false); },  
+ 873850: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
+ 873906: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { if(!window.plotChars){ setTimeout(function(){ window.parent.postMessage(Object.values(window.plotChars), '*'); window.plotChars = null; },0); window.plotChars = {}; } window.plotChars[($1<<8)+$2] = ([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
+>>>>>>> 8ec3763 (Update to 1.15.0 with easy-mode fixes)
 };
 
 // Imports from the Wasm binary.
-var _malloc,
-  _free,
+var _free,
+  _malloc,
   _main,
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
   _javascript_receiveNextKeyOrMouseEvent,
@@ -5275,6 +5284,7 @@ var _malloc,
 
 function assignWasmExports(wasmExports) {
 <<<<<<< HEAD
+<<<<<<< HEAD
   _free = wasmExports['free'];
   _malloc = wasmExports['malloc'];
   _main = Module['_main'] = wasmExports['__main_argc_argv'];
@@ -5282,7 +5292,10 @@ function assignWasmExports(wasmExports) {
   _loadFileSystem = Module['_loadFileSystem'] = wasmExports['loadFileSystem'];
 =======
   _malloc = wasmExports['malloc'];
+=======
+>>>>>>> 8ec3763 (Update to 1.15.0 with easy-mode fixes)
   _free = wasmExports['free'];
+  _malloc = wasmExports['malloc'];
   _main = Module['_main'] = wasmExports['__main_argc_argv'];
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
   _javascript_receiveNextKeyOrMouseEvent = Module['_javascript_receiveNextKeyOrMouseEvent'] = wasmExports['javascript_receiveNextKeyOrMouseEvent'];

@@ -1659,6 +1659,31 @@
                 reader.readAsArrayBuffer(firstFile);
               }
             }
+
+            function getMostRecentTuesday() {
+              const today = new Date();
+              const todayDayOfWeek = today.getDay(); // 0 (Sunday) to 6 (Saturday)
+              const TUESDAY_DAY_OF_WEEK = 2; // Tuesday is 2
+
+              // Calculate the difference in days.
+              // The expression handles cases where today is Tuesday (diff is 0) or earlier in the week than Tuesday.
+              const daysToSubtract = (todayDayOfWeek - TUESDAY_DAY_OF_WEEK + 7) % 7;
+
+              // Create a new Date object for the most recent Tuesday to avoid modifying the 'today' object.
+              const mostRecentTuesday = new Date(today);
+
+              // Set the date back by the calculated number of days.
+              mostRecentTuesday.setDate(today.getDate() - daysToSubtract);
+
+              // Get year, month, and day components
+              const year = mostRecentTuesday.getFullYear();
+              const month = (mostRecentTuesday.getMonth() + 1).toString().padStart(2, '0'); // Months are 0-indexed
+              const day = mostRecentTuesday.getDate().toString().padStart(2, '0');
+
+              // Combine into YYYYMMDD format
+              return `${year}${month}${day}`;
+            }
+
       </script>
     </head>
     <body oncontextmenu="return false;">
@@ -1680,7 +1705,55 @@
         </div>
         <!-- Canvas size enforces tile aspect ratio 10px wide 19px high -->
         <canvas id="game-canvas" width="1000px" height="646px"></canvas>
-        <iframe id="game-frame" src="brogue.html"></iframe>
+        <!-- <iframe id="game-frame" src="brogue.html"></iframe> -->
+
+        <script>
+          const urlParams = new URLSearchParams(window.location.search);
+          let seed = urlParams.get('seed') || urlParams.get('s');
+          if (seed == 'tuesday') seed = getMostRecentTuesday();
+
+          const n = urlParams.get('n');
+          const variant = urlParams.get('variant'); // rapid_brogue, bullet_brogue
+          const stealth = urlParams.get('stealth');
+          const noEffects = urlParams.get('no-effects');
+          const wizard = urlParams.get('wizard');
+
+          let search = "?";
+          if (seed != null && seed != "") search += "s="+seed+"&";
+          if (variant != null && variant != "") search += "variant="+variant+"&";
+          if (n != null) search += "n=1&";
+          if (stealth != null) search += "stealth=1&";
+          if (noEffects != null) search += "no-effects=1&";
+          if (wizard != null) search += "wizard=1&";
+
+          const frame = document.createElement("iframe");
+          frame.id = "game-frame";
+          frame.src = "brogue.html" + search;
+          document.body.appendChild(frame);
+
+          //
+          // Add this to the bottom of Brogue.html when recompiling, to pass arguments through to the module.
+          //
+/*
+      const urlParams = new URLSearchParams(window.location.search);
+      const s = urlParams.get('s');
+      const n = urlParams.get('n');
+      const variant = urlParams.get('variant'); // rapid_brogue, bullet_brogue
+      const stealth = urlParams.get('stealth');
+      const noEffects = urlParams.get('no-effects');
+      const wizard = urlParams.get('wizard');
+
+      Module.arguments = [];
+
+      if (s != null && s != "") { Module.arguments.push("-s"); Module.arguments.push(s); }
+      if (variant != null && variant != "") { Module.arguments.push("--variant"); Module.arguments.push(variant); }
+
+      if (n != null) Module.arguments.push("-n");
+      if (stealth != null) Module.arguments.push("--stealth");
+      if (noEffects != null) Module.arguments.push("--no-effects");
+      if (wizard != null) Module.arguments.push("--wizard");
+*/
+        </script>
     </body>
 </html>
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
