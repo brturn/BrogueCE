@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+=======
+https://www.svgrepo.com/svg/502629/download-2
+https://www.svgrepo.com/svg/502614/delete
+>>>>>>> e216440 (Add image attribution)
 
 Kalai Oval Interface Icons Collection
 Created by Ananthanath A & Kalaiism
@@ -7,6 +12,7 @@ Kalai Icons are a set of open-source icons designed in a consistent style. These
 
 It's Free to use for personal & commercial projects. Also, have the freedom to edit or modify, or share. 
 
+<<<<<<< HEAD
 https://www.svgrepo.com/svg/502629/download-2
 https://www.svgrepo.com/svg/502614/delete
 https://www.svgrepo.com/svg/502833/share-2
@@ -25,3 +31,5 @@ UPLOADER: SVG Repo
 
 https://www.svgrepo.com/svg/472018/type-square
 
+=======
+>>>>>>> e216440 (Add image attribution)
