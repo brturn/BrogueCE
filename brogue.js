@@ -30,6 +30,7 @@ var ENVIRONMENT_IS_SHELL = !ENVIRONMENT_IS_WEB && !ENVIRONMENT_IS_NODE && !ENVIR
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
 <<<<<<< HEAD
+<<<<<<< HEAD
 // include: javascript/init-mod.js
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -73,6 +74,28 @@ Module[PRE_RUN].push(function() {
 // end include: javascript/init-mod.js
 =======
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
+=======
+// include: javascript/init-mod.js
+
+const urlParams = new URLSearchParams(window.location.search);
+const s = urlParams.get('s');
+const n = urlParams.get('n');
+const variant = urlParams.get('variant'); // rapid_brogue, bullet_brogue
+const stealth = urlParams.get('stealth');
+const noEffects = urlParams.get('no-effects');
+const wizard = urlParams.get('wizard');
+
+Module.arguments = [];
+
+if (s != null && s != "") { Module.arguments.push("-s"); Module.arguments.push(s); }
+if (variant != null && variant != "") { Module.arguments.push("--variant"); Module.arguments.push(variant); }
+
+if (n != null) Module.arguments.push("-n");
+if (stealth != null) Module.arguments.push("--stealth");
+if (noEffects != null) Module.arguments.push("--no-effects");
+if (wizard != null) Module.arguments.push("--wizard");
+// end include: javascript/init-mod.js
+>>>>>>> dc76995 (Updated to use GitHub build artifacts)
 
 
 var arguments_ = [];
