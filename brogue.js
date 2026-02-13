@@ -77,9 +77,28 @@ Module[PRE_RUN].push(function() {
 =======
 // include: javascript/init-mod.js
 
+// const urlParams = new URLSearchParams(window.location.search);
+// const s = urlParams.get('s');
+// const n = urlParams.get('n');
+// const variant = urlParams.get('variant'); // rapid_brogue, bullet_brogue
+// const stealth = urlParams.get('stealth');
+// const noEffects = urlParams.get('no-effects');
+// const wizard = urlParams.get('wizard');
+
+// Module.arguments = [];
+
+// if (s != null && s != "") { Module.arguments.push("-s"); Module.arguments.push(s); }
+// if (variant != null && variant != "") { Module.arguments.push("--variant"); Module.arguments.push(variant); }
+
+// if (n != null) Module.arguments.push("-n");
+// if (stealth != null) Module.arguments.push("--stealth");
+// if (noEffects != null) Module.arguments.push("--no-effects");
+// if (wizard != null) Module.arguments.push("--wizard");
+
 const urlParams = new URLSearchParams(window.location.search);
-const s = urlParams.get('s');
-const n = urlParams.get('n');
+let seed = urlParams.get('seed') || urlParams.get('s');
+if (seed == 'tuesday') seed = getMostRecentTuesday(); // r/brogue Tuesday contest seed generator
+
 const variant = urlParams.get('variant'); // rapid_brogue, bullet_brogue
 const stealth = urlParams.get('stealth');
 const noEffects = urlParams.get('no-effects');
@@ -87,10 +106,9 @@ const wizard = urlParams.get('wizard');
 
 Module.arguments = [];
 
-if (s != null && s != "") { Module.arguments.push("-s"); Module.arguments.push(s); }
+if (seed != null && seed != "") { Module.arguments.push("-s"); Module.arguments.push(seed); }
 if (variant != null && variant != "") { Module.arguments.push("--variant"); Module.arguments.push(variant); }
 
-if (n != null) Module.arguments.push("-n");
 if (stealth != null) Module.arguments.push("--stealth");
 if (noEffects != null) Module.arguments.push("--no-effects");
 if (wizard != null) Module.arguments.push("--wizard");
@@ -4636,6 +4654,7 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   };
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   var FS_createPath = (...args) => FS.createPath(...args);
 
 
@@ -5152,6 +5171,8 @@ var findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
   var requestFullscreen = Browser.requestFullscreen;
 >>>>>>> 5296d63 (BrogueJS testing on gh-pages)
 
+=======
+>>>>>>> 3c6eb68 (Update, add retina)
   var FS_createPath = (...args) => FS.createPath(...args);
 
 
@@ -5211,7 +5232,6 @@ if (Module['wasmBinary']) wasmBinary = Module['wasmBinary'];
 =======
   Module['addRunDependency'] = addRunDependency;
   Module['removeRunDependency'] = removeRunDependency;
-  Module['requestFullscreen'] = requestFullscreen;
   Module['FS_preloadFile'] = FS_preloadFile;
   Module['FS_unlink'] = FS_unlink;
   Module['FS_createPath'] = FS_createPath;
@@ -5230,6 +5250,7 @@ var ASM_CONSTS = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   873648: ($0) => { FS.syncfs($0, function(err) { if (err) { console.warn("Error syncing files:", err); } else { console.log("FS synced IndexedDB"); } }); },  
  873787: () => { uiModeInMenu() },  
  873802: () => { uiModeShowEscape() },  
@@ -5238,6 +5259,14 @@ var ASM_CONSTS = {
  873876: ($0) => { const nxt = window.keyOrMouseEvents.shift(); if(nxt){ _javascript_receiveNextKeyOrMouseEvent.apply(null, nxt); } else { _javascript_receiveNextKeyOrMouseEvent($0, 0, 0, 0, 0); } },  
  874058: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
  874114: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { plotChar([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
+=======
+  873232: ($0) => { const nxt = window.keyOrMouseEvents.shift(); if(nxt){ _javascript_receiveNextKeyOrMouseEvent.apply(null, nxt); } else { _javascript_receiveNextKeyOrMouseEvent($0, 0, 0, 0, 0); } },  
+ 873414: () => { FS.mkdir('/brogue'); },  
+ 873435: () => { FS.mount(IDBFS, { autoPersist: true }, '/brogue'); FS.syncfs(true, function (err) { if (err) { console.error("Failed to load persistent data: ", err); } else { console.log("Persistent data loaded sucessfully!"); } }); },  
+ 873653: () => { window.keyOrMouseEvents = []; },  
+ 873683: () => { return Math.min(window.keyOrMouseEvents.length, 1); },  
+ 873739: ($0, $1, $2, $3, $4, $5, $6, $7, $8) => { plotAllChars(); window.plotChars[($1<<8)+$2] = ([$0,$1,$2,$3,$4,$5,$6,$7,$8]); }
+>>>>>>> 3c6eb68 (Update, add retina)
 };
 
 // Imports from the Wasm binary.
