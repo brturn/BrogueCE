@@ -1,0 +1,151 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+
+    <!-- App title -->
+    <title>Brogue CE in the Browser!</title>
+    <meta name="application-name" content="BrogueCE-js" />
+    <meta name="apple-mobile-web-app-title" content="BrogueCE-js" />
+
+    <!-- Icon support -->
+    <link rel="apple-touch-icon" type="image/png" sizes="256x256" href="brogue-icon-256.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="brogue-icon-256.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="icon" type="image/vnd.microsoft.icon" href="favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" href="favicon.ico" />
+
+    <!-- Web-app support -->
+    <meta content="no-cache, no-store, must-revalidate" />
+
+    <!-- Other meta tags -->
+    <meta name="keywords" content="game,entertainment,rogue,roguelike" />
+    <meta name="description" content="Brogue is a single-player strategy game set in the halls of a mysterious and randomly-generated dungeon. Retrieve the fabled Amulet of Yendor from the 26th level and escape with your life!" />
+
+    <style>
+      html, body {
+        margin: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        margin-left: 0;
+        margin-right: 0;
+
+        padding: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+
+        width: 100vw;
+        height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: #111111;
+        color: #c5c5c5;
+        background-attachment: fixed;
+        overflow: hidden;
+        overflow-x: hidden;
+      }
+      div {
+        margin: 0;
+        padding: 0;
+      }
+      body a {
+          color: #888888;
+      }
+      body a:hover {
+          color: #6666cb;
+      }
+      #game-canvas {
+          background: #111111;
+          image-rendering: pixelated;
+          touch-action: none;
+          aspect-ratio: inherit;
+      }
+      .nav-bar > div {
+        margin: 2px;  /* file manager list item padding */
+        background-color: #6666cb;
+      }
+      span {
+        height: 100%;
+      }
+      .list-item {
+        display: flex;
+        align-items: center;
+        height: 2em;
+      }
+      .item-text {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding-left: 0.5em;
+      }
+      .floating-div {
+          position: fixed;
+          top: 2em;
+          left: 10%;
+          width: 40%;
+          height: 30%;
+          overflow-y: auto;
+          background-color: #333333;
+          border: 1px solid black;
+          padding: 10px;
+          z-index: -1000;
+          color: white;
+      }
+      img {
+        background-color: #555555;
+        padding: 0.1em 0.1em;
+        border: 2px solid var(--input-border);
+        border-radius: 4px;
+        max-width: 1.5em;
+        max-height: 1.5em;
+        margin: 2px;
+      }
+      img:hover {
+        background-color: #777777;
+      }
+
+      /* Wrap it in a @supports rule so it only takes effect on devices that understand this */
+      @supports (padding: env(safe-area-inset-top)) {
+        /* This is for PWA (on iOS), so that the status bar has a transparent yet blurry background. */
+        body::before {
+          content: '';
+          z-index: 2; /* necessary to be above <audio> elements */
+          position: fixed; /* position it fixed to it stays put at the top */
+          top: 0;
+          left: 0;
+          right: 0;
+          height: env(safe-area-inset-top); /* i.e. the exact height of the status bar */
+          backdrop-filter: blur(10px);
+          /* Fully blur the top half, then up to 0.7 blur-opacity/strength for the next quarter, and at last, go from 0.7 to full transparent (i.e. no blur) at the very bottom. */
+          mask: linear-gradient(to bottom, black, black 50%, rgba(0, 0, 0, 0.7) 75%, rgba(0, 0, 0, 0) 100%);
+        }
+      }
+    </style>
+</head>
+<body>
+  <div id="content">
+    <p>Brogue CE in the Browser!</p>
+    <ul>
+      <li><a href="version/v1.16/">Brogue CE v1.16.0-js</a>  <---- LATEST </li>
+    </ul>
+
+    <p>Experimental</p>
+    <ul>
+      <li><a href="version/HangryHippo/HalluShroomsPotion/">Brogue CE v1.15.x - HalluShroomsPotion</a>
+        <p>HangryHippo's variant: throwing hallucination potion creates a mushroom forest</p>
+      </li>
+    </ul>
+
+    <p>Historical</p>
+    <ul>
+      <li><a href="version/v1.3">Brogue v1.3 (unstable, may hang unexpectedly)</a></li>
+      <li><a href="version/v1.0.1">Brogue v1.0.1 (unstable, may hang unexpectedly)</a></li>
+    </ul>
+  </div>
+</body>
+</html>
